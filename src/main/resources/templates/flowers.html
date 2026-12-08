@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flower search</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="boxed-s pad-tb-48 flex-column gap-24">
+    <header class="flex-column gap-8">
+        <h1 class="title-3">Find flowers</h1>
+        <p>Enter the common name of a flower, such as rose or daisy.</p>
+    </header>
+
+    <!-- name="commonName" must match @RequestParam String commonName in FlowerController -->
+    <form class="card pad-24 flex-column gap-16" th:action="@{/flowers}" method="get">
+        <label for="commonName">Common name</label>
+        <div class="flex-row flex-wrap gap-16">
+            <input class="search-input" id="commonName" name="commonName" type="text"
+                   th:value="${commonName}" maxlength="50" required
+                   placeholder="rose" aria-describedby="commonName-error">
+            <button class="btn-solid" type="submit">Search flowers</button>
+        </div>
+        <p class="error" id="commonName-error" role="alert" th:if="${error}" th:text="${error}"></p>
+    </form>
+
+    <!-- "flowers" matches model.addAttribute("flowers", flowers) -->
+    <section class="flex-column gap-16" th:if="${flowers != null}" aria-live="polite">
+        <h2 th:text="'Results for ' + ${commonName}">Results</h2>
+        <p th:if="${#lists.isEmpty(flowers)}">No flowers found with that name.</p>
+        <ul class="flower-list flex-row flex-wrap gap-16" th:unless="${#lists.isEmpty(flowers)}">
+            <!-- flower.common_name calls getCommon_name() in FlowerData -->
+            <li class="flower-card card flex-column gap-8" th:each="flower : ${flowers}">
+                <img th:if="${flower.image_url != null}"
+                     th:src="${flower.image_url}"
+                     th:alt="${flower.common_name ?: flower.scientific_name}">
+                <div class="card-inner pad-24">
+                    <strong th:text="${flower.common_name ?: flower.scientific_name}">Common name</strong>
+                    <span class="scientific" th:text="${flower.scientific_name}">Scientific name</span>
+                    <span class="detail" th:if="${flower.family_common_name != null}"
+                          th:text="|Family: ${flower.family_common_name} (${flower.family})|">Family</span>
+                    <span class="detail" th:if="${flower.family_common_name == null and flower.family != null}"
+                          th:text="|Family: ${flower.family}|">Family</span>
+                    <span class="detail" th:if="${flower.genus != null}"
+                          th:text="|Genus: ${flower.genus}|">Genus</span>
+                </div>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

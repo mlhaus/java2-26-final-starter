@@ -1,0 +1,81 @@
+:root {
+    --primary-brand-1: #175caa;
+    --primary-brand-2: #10467e;
+    --primary-light-1: #ffffff;
+    --primary-light-2: #f3f7fb;
+    --primary-light-3: #cbd9e8;
+    --primary-dark-1: #12263b;
+    --primary-dark-2: #30455b;
+    --error-color: #9c2525;
+    --size-4: 0.25rem;
+    --size-8: 0.5rem;
+    --size-12: 0.75rem;
+    --size-16: 1rem;
+    --size-24: 1.5rem;
+    --size-32: clamp(1.75rem, 1.662rem + 0.376vw, 2rem);
+    --size-48: clamp(2.5rem, 2.324rem + 0.751vw, 3rem);
+    --title-size-3: clamp(2.0625rem, 1.8849rem + 0.7895vw, 2.4375rem);
+    --body-size-m: 1rem;
+    --button-radius: 0.5rem;
+    --radius-m: 1rem;
+    --border-width: 1px;
+    --focus-width: 3px;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: var(--body-size-m);
+    line-height: 1.6;
+    color: var(--primary-dark-2);
+    background: var(--primary-light-2);
+}
+h1, h2, p { margin: 0; }
+h1, h2 { color: var(--primary-dark-1); text-wrap: balance; }
+input, button { font: inherit; }
+:focus-visible { outline: var(--focus-width) solid var(--primary-brand-1); outline-offset: var(--size-4); }
+.boxed-s { padding-inline: max(5%, calc((100% - 47.5rem) / 2)); }
+.pad-tb-48 { padding-block: var(--size-48); }
+.flex-column { display: flex; flex-direction: column; }
+.flex-row { display: flex; flex-direction: row; }
+.flex-wrap { flex-wrap: wrap; }
+.gap-8 { gap: var(--size-8); }
+.gap-16 { gap: var(--size-16); }
+.gap-24 { gap: var(--size-24); }
+.title-3 { font-size: var(--title-size-3); line-height: 1.2; }
+.card {
+    background: var(--primary-light-1);
+    border: var(--border-width) solid var(--primary-light-3);
+    border-radius: var(--radius-m);
+    & img {
+        border-radius: var(--radius-m) var(--radius-m) 0 0;
+    }
+}
+.pad-24 { padding: var(--size-24); }
+.btn-solid {
+    padding: var(--size-12) var(--size-24);
+    color: var(--primary-light-1);
+    background: var(--primary-brand-1);
+    border: var(--border-width) solid var(--primary-brand-1);
+    border-radius: var(--button-radius);
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-solid:hover, .btn-solid:active {
+    background: var(--primary-brand-2);
+    border-color: var(--primary-brand-2);
+}
+.search-input {
+    width: 16rem;
+    max-width: 100%;
+    padding: var(--size-12);
+    color: var(--primary-dark-1);
+    background: var(--primary-light-1);
+    border: var(--border-width) solid var(--primary-dark-2);
+    border-radius: var(--button-radius);
+}
+.flower-list { padding: 0; margin: 0; list-style: none; }
+.flower-card { flex: 1 1 14rem; min-width: 0; }
+.error { color: var(--error-color); }
+.detail { font-size: 0.9rem; }
+.scientific { font-style: italic; }
