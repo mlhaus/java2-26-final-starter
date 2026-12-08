@@ -18,6 +18,8 @@
     --body-size-m: 1rem;
     --button-radius: 0.5rem;
     --radius-m: 1rem;
+    --flower-card-min-width: 14rem;
+    --flower-image-aspect-ratio: 1 / 1;
     --border-width: 1px;
     --focus-width: 3px;
 }
@@ -47,9 +49,6 @@ input, button { font: inherit; }
     background: var(--primary-light-1);
     border: var(--border-width) solid var(--primary-light-3);
     border-radius: var(--radius-m);
-    & img {
-        border-radius: var(--radius-m) var(--radius-m) 0 0;
-    }
 }
 .pad-24 { padding: var(--size-24); }
 .btn-solid {
@@ -74,8 +73,28 @@ input, button { font: inherit; }
     border: var(--border-width) solid var(--primary-dark-2);
     border-radius: var(--button-radius);
 }
-.flower-list { padding: 0; margin: 0; list-style: none; }
-.flower-card { flex: 1 1 14rem; min-width: 0; }
+.flower-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--flower-card-min-width)), 1fr));
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.flower-card { min-width: 0; }
+.flower-image {
+    width: 100%;
+    aspect-ratio: var(--flower-image-aspect-ratio);
+    border-radius: var(--radius-m) var(--radius-m) 0 0;
+}
+img.flower-image { object-fit: cover; }
+.flower-image-placeholder {
+    display: grid;
+    place-items: center;
+    padding: var(--size-16);
+    color: var(--primary-dark-2);
+    background: var(--primary-light-2);
+    text-align: center;
+}
 .error { color: var(--error-color); }
 .detail { font-size: 0.9rem; }
 .scientific { font-style: italic; }

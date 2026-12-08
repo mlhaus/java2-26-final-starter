@@ -29,12 +29,14 @@
     <section class="flex-column gap-16" th:if="${flowers != null}" aria-live="polite">
         <h2 th:text="'Results for ' + ${commonName}">Results</h2>
         <p th:if="${#lists.isEmpty(flowers)}">No flowers found with that name.</p>
-        <ul class="flower-list flex-row flex-wrap gap-16" th:unless="${#lists.isEmpty(flowers)}">
+        <ul class="flower-list gap-16" th:unless="${#lists.isEmpty(flowers)}">
             <!-- flower.common_name calls getCommon_name() in FlowerData -->
             <li class="flower-card card flex-column gap-8" th:each="flower : ${flowers}">
-                <img th:if="${flower.image_url != null}"
+                <img class="flower-image" th:unless="${#strings.isEmpty(flower.image_url)}"
                      th:src="${flower.image_url}"
                      th:alt="${flower.common_name ?: flower.scientific_name}">
+                <div class="flower-image flower-image-placeholder"
+                     th:if="${#strings.isEmpty(flower.image_url)}">No image available</div>
                 <div class="card-inner pad-24">
                     <strong th:text="${flower.common_name ?: flower.scientific_name}">Common name</strong>
                     <span class="scientific" th:text="${flower.scientific_name}">Scientific name</span>

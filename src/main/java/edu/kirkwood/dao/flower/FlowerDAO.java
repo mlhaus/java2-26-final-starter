@@ -26,9 +26,9 @@ public class FlowerDAO {
 
     public List<FlowerData> search(String commonName){
         String responseBody = fetchRawData(commonName);
-//        GsonHelpers.prettyPrintResponse(responseBody);
-//        return Collections.emptyList();
-        return parse(responseBody);
+        GsonHelpers.prettyPrintResponse(responseBody);
+        return Collections.emptyList();
+//        return parse(responseBody);
     }
 
     public static List<FlowerData> parse(String json) {

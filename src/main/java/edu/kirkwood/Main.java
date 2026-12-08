@@ -16,17 +16,17 @@ public class Main {
         SpringApplication.run(Main.class, args);
     }
 
-//    @Bean
-//    CommandLineRunner run() {
-//            return args -> {
-//                String commonName = "dahlia";
-//                FlowerDAO myDAO = (FlowerDAO) DAOFactory.getMyDAO();
-//                List<FlowerData> results = myDAO.search(commonName);
-//                if(results.isEmpty()) {
-//                    System.out.println("No flowers found for '" + commonName + "'.");
-//                } else {
-//                    results.forEach(System.out::println);
-//                }
-//        };
-//    }
+    @Bean
+    CommandLineRunner run() {
+            return args -> {
+                String commonName = "dahlia";
+                FlowerDAO myDAO = (FlowerDAO) DAOFactory.getMyDAO();
+                List<FlowerData> results = myDAO.search(commonName);
+                if(results.isEmpty()) {
+                    System.out.println("No flowers found for '" + commonName + "'.");
+                } else {
+                    results.forEach(System.out::println);
+                }
+        };
+    }
 }
