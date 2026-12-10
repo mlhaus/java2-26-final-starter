@@ -21,7 +21,8 @@ public class Main {
             return args -> {
                 String commonName = "dahlia";
                 FlowerDAO myDAO = (FlowerDAO) DAOFactory.getMyDAO();
-                List<FlowerData> results = myDAO.search(commonName);
+                // After completing part 1, change List<String> to List<FlowerData>
+                List<String> results = myDAO.search(commonName);
                 if(results.isEmpty()) {
                     System.out.println("No flowers found for '" + commonName + "'.");
                 } else {

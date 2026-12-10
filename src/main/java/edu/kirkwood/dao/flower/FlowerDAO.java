@@ -24,26 +24,30 @@ public class FlowerDAO {
         this.apiURL = apiURL;
     }
 
-    public List<FlowerData> search(String commonName){
+    public List<String> search(String commonName){
+        // After completing part 1, change List<String> to List<FlowerData>
+        // Then comment out the prettyPrintResponse line
+        // Then replace the return statement with the one that calls the parse method.
+        // Then uncomment the parse method.
         String responseBody = fetchRawData(commonName);
         GsonHelpers.prettyPrintResponse(responseBody);
         return Collections.emptyList();
 //        return parse(responseBody);
     }
 
-    public static List<FlowerData> parse(String json) {
-        Gson gson = new GsonBuilder()
-                .registerTypeAdapter(LocalDate.class, new GsonHelpers.LocalDateDeserializer())
-                .create();
-
-        TrefleFlowerResponse flowerResponse = null;
-        try{
-            flowerResponse = gson.fromJson(json, TrefleFlowerResponse.class);
-        } catch (JsonSyntaxException e){
-            throw new RuntimeException(e);
-        }
-        return flowerResponse.getData();
-    }
+//    public static List<FlowerData> parse(String json) {
+//        Gson gson = new GsonBuilder()
+//                .registerTypeAdapter(LocalDate.class, new GsonHelpers.LocalDateDeserializer())
+//                .create();
+//
+//        TrefleFlowerResponse flowerResponse = null;
+//        try{
+//            flowerResponse = gson.fromJson(json, TrefleFlowerResponse.class);
+//        } catch (JsonSyntaxException e){
+//            throw new RuntimeException(e);
+//        }
+//        return flowerResponse.getData();
+//    }
 
     public String fetchRawData(String commonName){
         OkHttpClient client = new OkHttpClient();

@@ -27,7 +27,8 @@ public class FlowerController {
         FlowerDAO flowerDAO = (FlowerDAO) myDAO;
         
         try {
-            List<FlowerData> flowers = flowerDAO.search(commonName);
+            // After completing part 1, change List<String> to List<FlowerData>
+            List<String> flowers = flowerDAO.search(commonName);
             model.addAttribute("flowers", flowers);
         } catch (IllegalStateException | JsonParseException ex) {
             model.addAttribute("error", "Flowers could not be loaded. Please try again later.");
